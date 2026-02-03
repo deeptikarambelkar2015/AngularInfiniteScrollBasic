@@ -1,0 +1,16 @@
+<h2>Posts</h2>
+
+<div *ngFor="let post of posts" style="border-bottom:1px solid #ccc; padding:12px">
+  <h4>{{ post.title }}</h4>
+  <p>{{ post.body }}</p>
+</div>
+
+<!-- Sentinel element -->
+<div
+  appInfiniteScroll
+  (loadMore)="loadPosts()"
+  *ngIf="hasMore"
+  style="height: 1px">
+</div>
+
+<p *ngIf="loading">⏳ Loading more posts...</p>
